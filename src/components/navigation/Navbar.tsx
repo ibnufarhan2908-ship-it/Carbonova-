@@ -52,7 +52,9 @@ export default function Navbar() {
   // Listener untuk membuka kembali Panduan dari tombol "Lihat Panduan Lagi" di Beranda
   useEffect(() => {
     const handleOpenPanduan = () => {
-      setMobileMenuOpen(false)
+      if (window.innerWidth < 1024) {
+        setMobileMenuOpen(true)
+      }
       setGuideStep(0)
       setPanduanKey((k) => k + 1)
       setIsPanduanOpen(true)
@@ -114,10 +116,12 @@ export default function Navbar() {
   const handleNavLinkClick = (e: React.MouseEvent, path: string) => {
     if (path === '/panduan') {
       e.preventDefault()
+      if (window.innerWidth < 1024) {
+        setMobileMenuOpen(true)
+      }
       setGuideStep(0)
       setPanduanKey((k) => k + 1)
       setIsPanduanOpen(true)
-      setMobileMenuOpen(false)
       return
     }
     setMobileMenuOpen(false)

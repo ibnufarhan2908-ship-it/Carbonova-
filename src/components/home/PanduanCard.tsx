@@ -147,14 +147,25 @@ export default function PanduanCard({
       style={
         pos.isDesktop
           ? { top: `${pos.top}px`, left: `${pos.left}px`, zIndex: 99999 }
-          : { zIndex: 99999 }
+          : {
+              position: 'fixed',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 99999,
+            }
       }
+      onClick={(e) => {
+        if (!pos.isDesktop && e.target === e.currentTarget) onSkip()
+      }}
       className={
         pos.isDesktop
           ? 'fixed w-[295px] transition-all duration-200'
-          : 'fixed bottom-20 inset-x-4 mx-auto w-[calc(100%-2rem)] max-w-sm'
+          : 'fixed inset-0 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs'
       }
       role="dialog"
+      aria-modal={!pos.isDesktop}
       aria-label={`Panduan ${step.title}`}
     >
       {/* Panah menunjuk ke ikon di sidebar (Desktop) */}
@@ -169,7 +180,9 @@ export default function PanduanCard({
       {/* Kartu Kecil Step-by-Step — key berubah setiap step agar shimmer 1.5s selalu jalan */}
       <div
         key={`${instanceKey}-${stepIndex}`}
-        className="relative overflow-hidden rounded-2xl bg-[#101C3A] border-2 border-emerald-400/75 p-4 text-white shadow-2xl space-y-3 animate-in fade-in zoom-in-95 duration-200"
+        className={`relative overflow-hidden rounded-2xl bg-[#101C3A] border-2 border-emerald-400/75 p-4 text-white shadow-2xl space-y-3 ${
+          pos.isDesktop ? '' : 'w-full max-w-sm max-h-[85vh] overflow-y-auto p-5'
+        }`}
       >
         {/* Efek Shimmer Halus (1.5 detik, cahaya putih transparan kiri -> kanan) */}
         <div
@@ -181,16 +194,16 @@ export default function PanduanCard({
 
         {/* Baris Atas: Penanda Urutan ("1 dari 8") + Tombol Tutup X */}
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
             {stepIndex + 1} dari {GUIDE_STEPS.length}
           </span>
           <button
             type="button"
             onClick={onSkip}
-            className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 lg:p-1 -mr-1 lg:mr-0 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Tutup panduan"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5 lg:w-4 lg:h-4" />
           </button>
         </div>
 
