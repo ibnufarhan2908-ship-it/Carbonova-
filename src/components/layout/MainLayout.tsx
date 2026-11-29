@@ -12,12 +12,14 @@ export default function MainLayout() {
   }, [pathname])
 
   return (
-    <div className="min-h-screen max-w-full overflow-x-hidden flex flex-col bg-[#F5F7FB] text-[#1D2939]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col lg:flex-row bg-[#F5F7FB] text-[#1D2939]">
       <Navbar />
-      <main className="flex-1 w-full max-w-full min-w-0">
-        <Outlet />
-      </main>
-      <Footer />
+      <div className="flex-1 w-full min-w-0 flex flex-col pb-16 lg:pb-0">
+        <main className="flex-1 w-full max-w-full min-w-0">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }

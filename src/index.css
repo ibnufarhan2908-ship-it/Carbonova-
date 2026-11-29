@@ -78,3 +78,36 @@ body {
 .animate-orbit-reverse {
   animation: orbit 18s linear infinite reverse;
 }
+
+/* Halus & lembut: efek shimmer kilauan cahaya putih transparan kiri -> kanan */
+@keyframes carbonova-shimmer {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+.animate-shimmer-once {
+  animation: carbonova-shimmer 1.5s ease-in-out 1 forwards;
+}
+
+.animate-shimmer-soft {
+  animation: carbonova-shimmer 3s ease-in-out infinite;
+}
+
+/* Mobile & Tablet (< 1024px, mencakup semua HP max-width 768px): sembunyikan sidebar kiri TOTAL */
+@media (max-width: 1023px) {
+  .carbonova-sidebar {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  aside, nav[class*="sidebar"], div[class*="Sidebar"], .sidebar {
+    display: none !important;
+    width: 0 !important;
+    transform: none !important;
+  }
+}

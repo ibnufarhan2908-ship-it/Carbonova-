@@ -1,6 +1,4 @@
 
-import OnboardingTour from "../components/OnboardingTour";
-
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -17,6 +15,7 @@ import {
   FileText,
   GitBranch,
   ChevronRight,
+  HelpCircle,
 } from 'lucide-react'
 import HeroMoleculeVisual from '../components/home/HeroMoleculeVisual'
 import Molecule3D from '../components/molecules/Molecule3D'
@@ -75,7 +74,6 @@ export default function HomePage() {
 
   return (
     <div data-tour="home" className="space-y-24 sm:space-y-32 pb-24 overflow-hidden">
-      <OnboardingTour />
       {/* 1. HERO SECTION */}
       <section className="relative pt-12 sm:pt-20 lg:pt-24 pb-8 overflow-hidden">
         {/* Soft geometric background patterns */}
@@ -127,6 +125,15 @@ export default function HomePage() {
                   <Compass className="w-4 h-4 text-[#1DAA9A]" />
                   <span>Jelajahi Molekul</span>
                 </Link>
+
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('carbonova:open_panduan'))}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-sm font-bold shadow-2xs transition-all cursor-pointer"
+                >
+                  <HelpCircle className="w-4 h-4 text-emerald-600" />
+                  <span>Lihat Panduan Lagi</span>
+                </button>
               </div>
 
               {/* Quick Scientific Stats / Highlights */}

@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { X, ArrowRight, LogIn } from 'lucide-react'
 
 export interface PanduanModalProps {
   isOpen: boolean
-  onClose: () => void
+  onClose: (dontShowAgain?: boolean) => void
 }
 
 const GUIDE_CARDS = [
@@ -58,6 +58,7 @@ const GUIDE_CARDS = [
 export default function PanduanModal({ isOpen, onClose }: PanduanModalProps) {
   const modalRef = useRef<HTMLDivElement>(null)
   const prevFocus = useRef<HTMLElement | null>(null)
+  const [dontShowAgain, setDontShowAgain] = useState(true)
 
   useEffect(() => {
     if (!isOpen) return
@@ -69,7 +70,7 @@ export default function PanduanModal({ isOpen, onClose }: PanduanModalProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
-        onClose()
+        onClose(dontShowAgain)
         return
       }
       if (e.key === 'Tab' && modalRef.current) {
@@ -110,7 +111,7 @@ export default function PanduanModal({ isOpen, onClose }: PanduanModalProps) {
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-slate-950/60 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-200"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
+        if (e.target === e.currentTarget) onClose(dontShowAgain)
       }}
       role="dialog"
       aria-modal="true"
@@ -125,7 +126,7 @@ export default function PanduanModal({ isOpen, onClose }: PanduanModalProps) {
         <button
           id="btn-panduan-close"
           type="button"
-          onClick={onClose}
+          onClick={() => onClose(dontShowAgain)}
           className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-white/80 transition-colors cursor-pointer"
           aria-label="Tutup panduan"
         >
@@ -185,24 +186,36 @@ export default function PanduanModal({ isOpen, onClose }: PanduanModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="pt-3 border-t border-teal-100/80 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-          <Link
-            to="/login"
-            onClick={onClose}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer"
-          >
-            <LogIn className="w-4 h-4 text-[#1DAA9A]" />
-            <span>Login / Daftar</span>
-          </Link>
+        <div className="pt-3 border-t border-teal-100/80 space-y-3">
+          <label className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slate-600 font-semibold cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={dontShowAgain}
+              onChange={(e) => setDontShowAgain(e.target.checked)}
+              className="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500 cursor-pointer"
+            />
+            <span>Jangan tampilkan lagi</span>
+          </label>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all cursor-pointer"
-          >
-            <span>Mulai Belajar 🚀</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+            <Link
+              to="/login"
+              onClick={() => onClose(dontShowAgain)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer"
+            >
+              <LogIn className="w-4 h-4 text-[#1DAA9A]" />
+              <span>Login / Daftar</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => onClose(dontShowAgain)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all cursor-pointer"
+            >
+              <span>Mengerti, Mulai Belajar!</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     </div>,
