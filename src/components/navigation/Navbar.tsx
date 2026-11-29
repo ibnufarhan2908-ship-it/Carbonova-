@@ -8,6 +8,7 @@ import {
   GraduationCap,
   History,
   Info,
+  HelpCircle,
   Menu,
   X,
   ChevronDown,
@@ -21,6 +22,7 @@ import { LESSON_MODULES } from '../../data/lessons'
 import { useAuth } from '../../context/AuthContext'
 import LoginRequiredModal from '../auth/LoginRequiredModal'
 import WelcomeModal from '../home/WelcomeModal'
+import PanduanModal from '../home/PanduanModal'
 import { isModuleFree } from '../../utils/freemium'
 
 export default function Navbar() {
@@ -28,22 +30,12 @@ export default function Navbar() {
   const [materiDropdownOpen, setMateriDropdownOpen] = useState(false)
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
   const [isWelcomeModalOpen, setIsWelcomeModalOpen] = useState(false)
+  const [isPanduanOpen, setIsPanduanOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const { user, isAuthenticated, logout } = useAuth()
 
-  // Welcome Modal: muncul otomatis saat pertama kali buka web di halaman Beranda
-  useEffect(() => {
-    const isHome = location.pathname === '/' || location.pathname === '/beranda'
-    if (isHome) {
-      const hasSeen = localStorage.getItem('carbonova_welcome_seen')
-      if (hasSeen !== 'true') {
-        setIsWelcomeModalOpen(true)
-      }
-    }
-  }, [location.pathname])
-
-  // Listener untuk membuka kembali Welcome Modal melalui event
+  // Listener untuk membuka kembali Welcome Modal melalui event (tombol Tentang masih bisa)
   useEffect(() => {
     const handleOpen = () => setIsWelcomeModalOpen(true)
     window.addEventListener('carbonova:open_welcome', handleOpen)
@@ -74,11 +66,17 @@ export default function Navbar() {
     navigate('/login', { replace: true })
   }
 
-  // Navigasi tautan: buka Welcome Modal saat tombol Tentang diklik
+  // Navigasi tautan: tombol Tentang buka WelcomeModal, Panduan buka PanduanModal
   const handleNavLinkClick = (e: React.MouseEvent, path: string) => {
     if (path === '/tentang') {
       e.preventDefault()
       setIsWelcomeModalOpen(true)
+      setMobileMenuOpen(false)
+      return
+    }
+    if (path === '/panduan') {
+      e.preventDefault()
+      setIsPanduanOpen(true)
       setMobileMenuOpen(false)
       return
     }
@@ -89,16 +87,101 @@ export default function Navbar() {
     name: string
     path: string
     icon: typeof Atom
+    emoji: string
+    iconBg: string
+    iconColor: string
+    activeIconBg: string
+    activeIconColor: string
     hasDropdown?: boolean
     dataTour?: string
   }[] = [
-    { name: 'Beranda', path: '/beranda', icon: Atom, dataTour: 'home' },
-    { name: 'Materi', path: '/materi', icon: BookOpen, hasDropdown: true, dataTour: 'materi' },
-    { name: 'Molecule Explorer', path: '/molekul', icon: Compass, dataTour: 'molecule' },
-    { name: 'Carbon Lab', path: '/lab', icon: FlaskConical, dataTour: 'carbonlab' },
-    { name: 'Latihan Soal', path: '/latihan', icon: GraduationCap, dataTour: 'latihan' },
-    { name: 'Riwayat Kuis', path: '/riwayat', icon: History },
-    { name: 'Tentang', path: '/tentang', icon: Info, dataTour: 'tentang' },
+    {
+      name: 'Beranda',
+      path: '/beranda',
+      icon: Atom,
+      emoji: '🏠',
+      iconBg: 'bg-amber-400/25',
+      iconColor: 'text-amber-200',
+      activeIconBg: 'bg-amber-100',
+      activeIconColor: 'text-amber-600',
+      dataTour: 'home',
+    },
+    {
+      name: 'Materi',
+      path: '/materi',
+      icon: BookOpen,
+      emoji: '📚',
+      iconBg: 'bg-sky-400/25',
+      iconColor: 'text-sky-200',
+      activeIconBg: 'bg-sky-100',
+      activeIconColor: 'text-sky-600',
+      hasDropdown: true,
+      dataTour: 'materi',
+    },
+    {
+      name: 'Molecule Explorer',
+      path: '/molekul',
+      icon: Compass,
+      emoji: '🧬',
+      iconBg: 'bg-pink-400/25',
+      iconColor: 'text-pink-200',
+      activeIconBg: 'bg-pink-100',
+      activeIconColor: 'text-pink-600',
+      dataTour: 'molecule',
+    },
+    {
+      name: 'Carbon Lab',
+      path: '/lab',
+      icon: FlaskConical,
+      emoji: '🧪',
+      iconBg: 'bg-violet-400/25',
+      iconColor: 'text-violet-200',
+      activeIconBg: 'bg-violet-100',
+      activeIconColor: 'text-violet-600',
+      dataTour: 'carbonlab',
+    },
+    {
+      name: 'Latihan Soal',
+      path: '/latihan',
+      icon: GraduationCap,
+      emoji: '🎯',
+      iconBg: 'bg-lime-400/25',
+      iconColor: 'text-lime-200',
+      activeIconBg: 'bg-emerald-100',
+      activeIconColor: 'text-emerald-600',
+      dataTour: 'latihan',
+    },
+    {
+      name: 'Riwayat Kuis',
+      path: '/riwayat',
+      icon: History,
+      emoji: '🏆',
+      iconBg: 'bg-orange-400/25',
+      iconColor: 'text-orange-200',
+      activeIconBg: 'bg-orange-100',
+      activeIconColor: 'text-orange-600',
+    },
+    {
+      name: 'Tentang',
+      path: '/tentang',
+      icon: Info,
+      emoji: '💡',
+      iconBg: 'bg-yellow-400/25',
+      iconColor: 'text-yellow-200',
+      activeIconBg: 'bg-yellow-100',
+      activeIconColor: 'text-yellow-600',
+      dataTour: 'tentang',
+    },
+    {
+      name: 'Panduan',
+      path: '/panduan',
+      icon: HelpCircle,
+      emoji: '📖',
+      iconBg: 'bg-cyan-300/25',
+      iconColor: 'text-cyan-100',
+      activeIconBg: 'bg-teal-100',
+      activeIconColor: 'text-teal-600',
+    },
   ]
 
   const dashboardPath = user?.role === 'teacher' ? '/guru/dashboard' : '/siswa/dashboard'
@@ -296,83 +379,158 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Left Sidebar Drawer (Playful Gradient) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg animate-in slide-in-from-top duration-200">
-          {isAuthenticated && user && (
-            <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#101C3A] to-[#1DAA9A] text-white flex items-center justify-center font-bold text-xs">
-                  {user.name.substring(0, 2).toUpperCase()}
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex bg-slate-950/45 backdrop-blur-xs animate-in fade-in duration-200"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileMenuOpen(false)
+          }}
+        >
+          <aside
+            className="w-72 max-w-[85vw] h-full bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-2xl flex flex-col justify-between p-5 overflow-y-auto animate-in slide-in-from-left duration-200"
+            aria-label="Sidebar Navigasi"
+          >
+            <div className="space-y-4">
+              {/* Header Sidebar */}
+              <div className="flex items-center justify-between pb-3 border-b border-white/20">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shadow-sm">
+                    <Atom className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-base font-extrabold tracking-tight text-white leading-tight">
+                      Carbonova
+                    </span>
+                    <span className="text-[10px] font-semibold text-white/80 uppercase tracking-wider">
+                      Kimia Karbon SMA
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-slate-800">{user.name}</p>
-                  <p className="text-[11px] text-teal-600 font-semibold uppercase">
-                    {user.role === 'teacher' ? 'Tenaga Pengajar (Guru)' : 'Siswa'}
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                  aria-label="Tutup sidebar"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                onClick={handleLogout}
-                className="p-2 text-rose-600 bg-rose-50 rounded-xl hover:bg-rose-100"
-                title="Logout"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          )}
 
-          {isAuthenticated && (
-            <Link
-              to={dashboardPath}
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-teal-50 text-teal-800 border border-teal-200/60"
-            >
-              <LayoutDashboard className="w-5 h-5 text-teal-600" />
-              <span>{dashboardLabel}</span>
-            </Link>
-          )}
+              {/* Profil User di Sidebar */}
+              {isAuthenticated && user && (
+                <div className="p-3 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-between shadow-sm">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-white text-teal-700 flex items-center justify-center font-extrabold text-xs shrink-0 shadow-xs">
+                      {user.name.substring(0, 2).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white truncate">{user.name}</p>
+                      <p className="text-[11px] text-white/85 font-semibold uppercase">
+                        {user.role === 'teacher' ? 'Guru' : 'Siswa'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={handleLogout}
+                    className="p-2 text-white bg-rose-500/80 hover:bg-rose-500 rounded-xl transition-colors shrink-0 cursor-pointer"
+                    title="Logout"
+                    aria-label="Keluar"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
 
-          <div className="space-y-1">
-            {navLinks.map((link) => {
-              const active = isActive(link.path)
-              return (
+              {isAuthenticated && (
                 <Link
-                  key={link.path}
-                  to={link.path}
-                  data-tour={link.dataTour}
-                  onClick={(e) => handleNavLinkClick(e, link.path)}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                    active
-                      ? 'bg-teal-50 text-[#1DAA9A] font-bold'
-                      : 'text-slate-700 hover:bg-slate-50'
+                  to={dashboardPath}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all shadow-sm ${
+                    location.pathname.startsWith(dashboardPath)
+                      ? 'bg-white text-[#101C3A] shadow-md'
+                      : 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
                   }`}
                 >
-                  <link.icon className={`w-5 h-5 ${active ? 'text-[#1DAA9A]' : 'text-slate-400'}`} />
-                  <span>{link.name}</span>
+                  <span className="flex items-center gap-2.5">
+                    <LayoutDashboard
+                      className={`w-4 h-4 ${
+                        location.pathname.startsWith(dashboardPath) ? 'text-teal-600' : 'text-amber-200'
+                      }`}
+                    />
+                    <span>{dashboardLabel}</span>
+                  </span>
+                  {location.pathname.startsWith(dashboardPath) && <span>✨</span>}
                 </Link>
-              )
-            })}
-          </div>
+              )}
 
-          <div className="pt-2 border-t border-slate-100">
-            {isAuthenticated ? (
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>Keluar dari Akun</span>
-              </button>
-            ) : (
-              <Link
-                to="/login"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#101C3A] text-white text-sm font-bold shadow-sm"
-              >
-                <LogIn className="w-4 h-4 text-[#5DE0E6]" />
-                <span>Login / Daftar</span>
-              </Link>
-            )}
-          </div>
+              {/* Daftar Menu Playful */}
+              <nav className="space-y-1.5">
+                {navLinks.map((link) => {
+                  const active =
+                    isActive(link.path) ||
+                    (link.path === '/panduan' && isPanduanOpen) ||
+                    (link.path === '/tentang' && isWelcomeModalOpen)
+
+                  return (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      data-tour={link.dataTour}
+                      onClick={(e) => handleNavLinkClick(e, link.path)}
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-2xl text-sm transition-all ${
+                        active
+                          ? 'bg-white text-[#101C3A] font-extrabold shadow-md scale-[1.01]'
+                          : 'text-white/95 hover:bg-white/15 hover:text-white font-semibold'
+                      }`}
+                    >
+                      <span className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                            active ? link.activeIconBg : link.iconBg
+                          }`}
+                        >
+                          <link.icon
+                            className={`w-4 h-4 ${
+                              active ? link.activeIconColor : link.iconColor
+                            }`}
+                          />
+                        </span>
+                        <span className="truncate">{link.name}</span>
+                      </span>
+                      {active && (
+                        <span className="text-base leading-none shrink-0 ml-2" aria-hidden="true">
+                          {link.emoji}
+                        </span>
+                      )}
+                    </Link>
+                  )
+                })}
+              </nav>
+            </div>
+
+            {/* Footer Sidebar */}
+            <div className="pt-4 mt-4 border-t border-white/20">
+              {isAuthenticated ? (
+                <button
+                  onClick={handleLogout}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-white/15 hover:bg-rose-500 text-white text-xs font-bold border border-white/25 transition-all shadow-sm cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Keluar dari Akun</span>
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 text-[#101C3A] text-sm font-extrabold shadow-md transition-all"
+                >
+                  <LogIn className="w-4 h-4 text-teal-600" />
+                  <span>Login / Daftar</span>
+                </Link>
+              )}
+            </div>
+          </aside>
         </div>
       )}
 
@@ -387,6 +545,12 @@ export default function Navbar() {
       <WelcomeModal
         isOpen={isWelcomeModalOpen}
         onClose={handleCloseWelcomeModal}
+      />
+
+      {/* Modal Panduan Cara Pakai */}
+      <PanduanModal
+        isOpen={isPanduanOpen}
+        onClose={() => setIsPanduanOpen(false)}
       />
     </header>
   )
